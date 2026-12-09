@@ -1,0 +1,2 @@
+# madar-verified-news
+اخباري
