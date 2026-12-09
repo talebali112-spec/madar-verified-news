@@ -674,11 +674,11 @@
         </div>
 
         <div class="header-actions">
-          <button id="syncBtn" class="btn" onclick="syncLiveGDELT()">
+          <button id="syncBtn" class="btn" onclick="syncLiveNews(false)">
             <svg id="syncIcon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
-            <span id="syncBtnLabel">تحديث مباشر (GDELT)</span>
+            <span id="syncBtnLabel">تحديث مباشر الآن</span>
           </button>
 
           <button id="themeToggle" class="btn" onclick="toggleTheme()" title="تبديل المظهر">☀️</button>
@@ -726,7 +726,7 @@
         </span>
         <span class="tick-item">
           <span class="tick-label" data-i18n="tickUsdEgp">الدولار / الجنيه المصري</span>
-          <span class="tick-val">53.95 – 54.05 ج</span>
+          <span id="tickUsdEgpVal" class="tick-val">53.95 – 54.05 ج</span>
           <span class="tick-down">-0.04%</span>
         </span>
         <span style="font-size:11px;color:var(--muted);" data-i18n="tickNote">مؤشرات 9 ديسمبر 2026</span>
@@ -828,8 +828,8 @@
           <div class="commodities-grid">
             <div class="comm-card">
               <div class="comm-name" data-i18n="egUsd">الدولار (البنوك)</div>
-              <div class="comm-price text-warning">54.05 ج</div>
-              <div class="comm-unit">شراء 53.95 ج</div>
+              <div id="egUsdVal" class="comm-price text-warning">54.05 ج</div>
+              <div id="egUsdSub" class="comm-unit">شراء 53.95 ج</div>
             </div>
             <div class="comm-card">
               <div class="comm-name" data-i18n="egFlour">الدقيق المعبأ</div>
@@ -1442,7 +1442,7 @@
         brandTitle: 'مَدار للأخبار الموثقة',
         editionBadge: 'النشرة العالمية',
         dateSubtitle: 'الأربعاء 9 ديسمبر 2026 • مصادر أولية ومدقّقة',
-        syncBtn: 'تحديث مباشر (GDELT)',
+        syncBtn: 'تحديث مباشر الآن',
         langSwitch: 'EN',
         tabFeed: 'شريط الأخبار الموثقة',
         tabEgypt: 'مرصد مصر (معارضة، اقتصاد، حوادث)',
@@ -1814,53 +1814,194 @@
       showStatus(t('copied') + ' ' + url.slice(0, 64) + '...', 'success');
     }
 
-    async function syncLiveGDELT() {
-      const icon = document.getElementById('syncIcon');
-      icon.classList.add('spin');
+    const LIVE_RSS_SOURCES = [
+      { nameAr: 'بي بي سي عربي', nameEn: 'BBC Arabic', url: 'https://feeds.bbci.co.uk/arabic/rss.xml', tier: 'tier2', defaultCat: 'world' },
+      { nameAr: 'الجزيرة نت', nameEn: 'Al Jazeera', url: 'https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9', tier: 'tier2', defaultCat: 'mideast' },
+      { nameAr: 'فرانس 24', nameEn: 'France 24', url: 'https://www.france24.com/ar/rss', tier: 'tier2', defaultCat: 'world' },
+      { nameAr: 'العربي الجديد', nameEn: 'Al-Araby Al-Jadeed', url: 'https://www.alaraby.co.uk/rss', tier: 'tier2', defaultCat: 'egypt_desk' },
+      { nameAr: 'ذا غارديان', nameEn: 'The Guardian', url: 'https://www.theguardian.com/world/rss', tier: 'tier2', defaultCat: 'world' }
+    ];
+
+    const AUTO_CAT_RULES = [
+      { cat: 'kuwait', kws: ['الكويت', 'الكويتي', 'الكويتية', 'كونا', 'بورصة الكويت', 'kuwait', 'kuna'] },
+      { cat: 'gulf_security', kws: ['هرمز', 'باب المندب', 'ناقلة نفط', 'ناقلات النفط', 'منشأة نفط', 'منشأة غاز', 'الحوثي', 'الحوثيين', 'خميس مشيط', 'برنت', 'الذهب', 'hormuz', 'bab el-mandeb', 'bab al-mandeb', 'houthi', 'tanker', 'brent'] },
+      { cat: 'horn_africa', kws: ['القرن الأفريقي', 'إثيوبيا', 'أديس أبابا', 'السودان', 'دارفور', 'النيل الأزرق', 'سد النهضة', 'جيبوتي', 'الصومال', 'إريتريا', 'ethiopia', 'sudan', 'darfur', 'djibouti', 'somaliland', 'horn of africa'] },
+      { cat: 'egypt_desk', kws: ['مصر', 'القاهرة', 'الجنيه المصري', 'أسعار السلع', 'حوادث الطرق', 'الوراق', 'الدائري', 'egypt', 'cairo', 'suez'] },
+      { cat: 'economy', kws: ['اقتصاد', 'أسواق', 'الفائدة', 'تضخم', 'نفط', 'دولار', 'أسهم', 'تجارة', 'economy', 'market', 'inflation', 'bank', 'oil', 'trade'] },
+      { cat: 'tech', kws: ['ذكاء اصطناعي', 'تقنية', 'سيبراني', 'رقائق', 'ai ', 'cyber', 'tech', 'chip', 'software'] }
+    ];
+
+    function autoClassify(title, summary, fallbackCat) {
+      const blob = ((title || '') + ' ' + (summary || '')).toLowerCase();
+      for (const rule of AUTO_CAT_RULES) {
+        if (rule.kws.some(kw => blob.includes(kw))) return rule.cat;
+      }
+      return fallbackCat || 'world';
+    }
+
+    function stripTags(str) {
+      return (str || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 260);
+    }
+
+    function formatLiveDate(rawDate) {
+      const dt = rawDate ? new Date(rawDate) : new Date();
+      if (isNaN(dt.getTime())) return { iso: new Date().toISOString(), ar: 'مباشر الآن', en: 'Live Now' };
+      const monthsAr = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+      const hh = String(dt.getUTCHours()).padStart(2, '0');
+      const mm = String(dt.getUTCMinutes()).padStart(2, '0');
+      return {
+        iso: dt.toISOString(),
+        ar: `${dt.getUTCDate()} ${monthsAr[dt.getUTCMonth()]} ${dt.getUTCFullYear()} • ${hh}:${mm} GMT`,
+        en: dt.toUTCString().slice(5, 22) + ' GMT'
+      };
+    }
+
+    async function fetchWithTimeout(url, ms = 10000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
       try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 7000);
-        const query = encodeURIComponent('(domain:kuna.net.kw OR domain:alanba.com.kw OR domain:reuters.com OR domain:apnews.com OR domain:aljazeera.com OR domain:bbc.com OR domain:theguardian.com)');
-        const res = await fetch(`https://api.gdeltproject.org/api/v2/doc/doc?query=${query}&mode=ArtList&maxrecords=10&timespan=24h&format=json`, { signal: controller.signal });
+        const res = await fetch(url, { signal: controller.signal });
         clearTimeout(timer);
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        if (data && Array.isArray(data.articles) && data.articles.length > 0) {
-          const liveItems = data.articles.slice(0, 10).map((art, idx) => {
-            const domain = (art.domain || 'Global Wire').toLowerCase();
-            const isKuwait = domain.includes('kuna.net.kw') || domain.includes('alanba.com.kw') || domain.includes('alraimedia') || domain.includes('alqabas');
-            const isTier1 = domain.includes('reuters') || domain.includes('apnews') || domain.includes('afp') || domain.includes('kuna.net.kw');
-            return {
-              id: 'gdelt_' + idx + '_' + Date.now(),
-              category: isKuwait ? 'kuwait' : 'world',
-              tier: isTier1 ? 'tier1' : 'tier2',
-              sourceAr: domain,
-              sourceEn: domain,
-              dateISO: new Date().toISOString(),
-              dateAr: 'مباشر • GDELT',
-              dateEn: 'Live • GDELT',
-              corroboration: isTier1 ? 3 : 2,
-              crossSources: [domain, 'GDELT DOC 2.0'],
-              titleAr: art.title || 'تقرير إخباري مباشر',
-              titleEn: art.title || 'Live News Report',
-              summaryAr: `تقرير مجلوب مباشرة عبر GDELT DOC 2.0 من ${domain} (${art.sourcecountry || 'دولي'}). اضغط لقراءة التفاصيل الكاملة من المصدر الرسمي.`,
-              summaryEn: `Live verified wire fetched via GDELT DOC 2.0 from ${domain} (${art.sourcecountry || 'International'}). Click to read full report at source.`,
-              verifNoteAr: 'تم الجلب الحي من قاعدة بيانات GDELT 2.0 العالمية المفتوحة ضمن قائمة النطاقات الموثقة.',
-              verifNoteEn: 'Fetched live from the open GDELT DOC 2.0 global database filtered to trusted news domains.',
-              url: art.url || 'https://gdeltproject.org/'
-            };
-          });
-          newsItems = [...liveItems, ...INITIAL_NEWS];
-          updateKPIs();
-          renderFeed();
-          showStatus(t('syncSuccess'), 'success');
-        } else {
+        return await res.json();
+      } catch (err) {
+        clearTimeout(timer);
+        throw err;
+      }
+    }
+
+    async function syncLiveFX() {
+      try {
+        const data = await fetchWithTimeout('https://open.er-api.com/v6/latest/USD', 8000);
+        if (data && data.rates && data.rates.EGP) {
+          const egp = Number(data.rates.EGP).toFixed(2);
+          const tickEl = document.getElementById('tickUsdEgpVal');
+          const egVal = document.getElementById('egUsdVal');
+          const egSub = document.getElementById('egUsdSub');
+          if (tickEl) tickEl.textContent = `${egp} ج (مباشر)`;
+          if (egVal) egVal.textContent = `${egp} ج`;
+          if (egSub) egSub.textContent = currentLang === 'ar' ? 'تحديث مباشر (FX)' : 'Live FX Rate';
+          return egp;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function fetchLiveRSS(src) {
+      const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}`;
+      const data = await fetchWithTimeout(api, 10000);
+      if (!data || data.status !== 'ok' || !Array.isArray(data.items)) return [];
+      return data.items.slice(0, 6).map((art, idx) => {
+        const title = stripTags(art.title);
+        const summary = stripTags(art.description || art.content) || title;
+        const d = formatLiveDate(art.pubDate);
+        return {
+          id: `live_rss_${src.nameEn.replace(/\s+/g, '')}_${idx}_${Date.now()}`,
+          category: autoClassify(title, summary, src.defaultCat),
+          tier: src.tier,
+          sourceAr: src.nameAr + ' (مباشر)',
+          sourceEn: src.nameEn + ' (Live)',
+          dateISO: d.iso,
+          dateAr: d.ar,
+          dateEn: d.en,
+          corroboration: 2,
+          crossSources: [src.nameEn, 'Official Live RSS'],
+          titleAr: title,
+          titleEn: title,
+          summaryAr: summary,
+          summaryEn: summary,
+          verifNoteAr: `خبر مباشر مجلوب الآن من الخلاصة الرسمية لـ ${src.nameAr}.`,
+          verifNoteEn: `Live report fetched directly from the official ${src.nameEn} RSS feed.`,
+          url: art.link || '#'
+        };
+      });
+    }
+
+    async function fetchLiveGDELT() {
+      const url = 'https://api.gdeltproject.org/api/v2/doc/doc?query=(reuters%20OR%20apnews%20OR%20kuwait%20OR%20hormuz)&mode=ArtList&maxrecords=8&timespan=24h&format=json';
+      const data = await fetchWithTimeout(url, 12000);
+      if (!data || !Array.isArray(data.articles)) return [];
+      return data.articles.slice(0, 8).map((art, idx) => {
+        const domain = (art.domain || 'Global Wire').toLowerCase();
+        const title = stripTags(art.title);
+        const isTier1 = domain.includes('reuters') || domain.includes('apnews') || domain.includes('kuna');
+        const d = formatLiveDate(new Date());
+        return {
+          id: `live_gdelt_${idx}_${Date.now()}`,
+          category: autoClassify(title, domain, 'world'),
+          tier: isTier1 ? 'tier1' : 'tier2',
+          sourceAr: domain + ' (GDELT)',
+          sourceEn: domain + ' (GDELT)',
+          dateISO: d.iso,
+          dateAr: d.ar,
+          dateEn: d.en,
+          corroboration: isTier1 ? 3 : 2,
+          crossSources: [domain, 'GDELT DOC 2.0'],
+          titleAr: title,
+          titleEn: title,
+          summaryAr: `تقرير مباشر من ${domain} عبر GDELT DOC 2.0. اضغط لقراءة التفاصيل الكاملة من المصدر الرسمي.`,
+          summaryEn: `Live wire report from ${domain} via GDELT DOC 2.0. Open original link for full details.`,
+          verifNoteAr: 'تم الجلب الحي من قاعدة بيانات GDELT 2.0 العالمية المفتوحة.',
+          verifNoteEn: 'Fetched live from GDELT DOC 2.0 open global monitoring database.',
+          url: art.url || 'https://gdeltproject.org/'
+        };
+      });
+    }
+
+    async function syncLiveNews(silent = false) {
+      const icon = document.getElementById('syncIcon');
+      if (icon) icon.classList.add('spin');
+      try {
+        const tasks = [
+          ...LIVE_RSS_SOURCES.map(src => fetchLiveRSS(src).then(items => ({ name: currentLang === 'ar' ? src.nameAr : src.nameEn, items }))),
+          fetchLiveGDELT().then(items => ({ name: 'GDELT', items }))
+        ];
+        const [fxRate, ...results] = await Promise.allSettled([syncLiveFX(), ...tasks]);
+
+        let freshItems = [];
+        let okSources = [];
+        for (const r of results) {
+          if (r.status === 'fulfilled' && r.value && r.value.items && r.value.items.length > 0) {
+            freshItems.push(...r.value.items);
+            okSources.push(r.value.name);
+          }
+        }
+
+        if (freshItems.length > 0) {
+          const seenUrls = new Set();
+          const merged = [];
+          for (const item of [...freshItems, ...INITIAL_NEWS]) {
+            const key = (item.url || item.id).replace(/\/$/, '');
+            if (!seenUrls.has(key)) {
+              seenUrls.add(key);
+              merged.push(item);
+            }
+          }
+          newsItems = merged;
+          const nowFmt = formatLiveDate(new Date());
+          autoUpdatedAr = nowFmt.ar;
+          autoUpdatedEn = nowFmt.en;
+          document.getElementById('dateSubtitle').textContent =
+            currentLang === 'ar'
+              ? `آخر تحديث مباشر: ${autoUpdatedAr} • ${okSources.length} مصادر حية متصلة`
+              : `Last live sync: ${autoUpdatedEn} • ${okSources.length} live sources connected`;
+          renderAll();
+          if (!silent) {
+            const fxMsg = (fxRate.status === 'fulfilled' && fxRate.value)
+              ? (currentLang === 'ar' ? ` • الدولار: ${fxRate.value} ج` : ` • USD/EGP: ${fxRate.value}`)
+              : '';
+            const msg = currentLang === 'ar'
+              ? `تم التحديث المباشر بنجاح: +${freshItems.length} خبراً حياً من (${okSources.join('، ')})${fxMsg}`
+              : `Live sync complete: +${freshItems.length} live reports from (${okSources.join(', ')})${fxMsg}`;
+            showStatus(msg, 'success');
+          }
+        } else if (!silent) {
           showStatus(t('syncFallback'), 'warning');
         }
       } catch (_) {
-        showStatus(t('syncFallback'), 'warning');
+        if (!silent) showStatus(t('syncFallback'), 'warning');
       } finally {
-        icon.classList.remove('spin');
+        if (icon) icon.classList.remove('spin');
       }
     }
 
@@ -1900,15 +2041,11 @@
     async function loadAutoFeed(silent = true) {
       try {
         const res = await fetch('./data/news.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
+        if (!res.ok) return false;
         const data = await res.json();
         if (data && Array.isArray(data.items) && data.items.length > 0) {
           const seen = new Set(data.items.map(i => i.url));
-          const merged = [
-            ...data.items,
-            ...INITIAL_NEWS.filter(i => !seen.has(i.url))
-          ];
-          newsItems = merged;
+          newsItems = [...data.items, ...INITIAL_NEWS.filter(i => !seen.has(i.url))];
           autoUpdatedAr = data.updated_ar || '';
           autoUpdatedEn = data.updated_en || '';
           if (autoUpdatedAr) {
@@ -1918,11 +2055,10 @@
                 : `Last auto-update: ${autoUpdatedEn} • Primary Wires & Fact-Checks`;
           }
           renderAll();
-          if (!silent) showStatus(t('syncSuccess'), 'success');
+          return true;
         }
-      } catch (_) {
-        // Fallback smoothly to embedded verified dataset
-      }
+      } catch (_) {}
+      return false;
     }
 
     const _origApplyTranslations = applyTranslations;
@@ -1931,8 +2067,8 @@
       if (autoUpdatedAr) {
         document.getElementById('dateSubtitle').textContent =
           currentLang === 'ar'
-            ? `آخر تحديث تلقائي: ${autoUpdatedAr} • مصادر أولية ومدقّقة`
-            : `Last auto-update: ${autoUpdatedEn} • Primary Wires & Fact-Checks`;
+            ? `آخر تحديث مباشر: ${autoUpdatedAr} • مصادر أولية ومدقّقة`
+            : `Last live sync: ${autoUpdatedEn} • Primary Wires & Fact-Checks`;
       }
     };
 
@@ -1940,8 +2076,9 @@
 
     applyTranslations();
     renderAll();
-    loadAutoFeed(true);
-    setInterval(() => loadAutoFeed(true), 15 * 60 * 1000);
+    // Auto-load scheduled feed if present, and also run live multi-source sync automatically!
+    loadAutoFeed(true).then(() => syncLiveNews(true));
+    setInterval(() => syncLiveNews(true), 15 * 60 * 1000);
   </script>
 </body>
 </html>
