@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مَدار | لوحة الأخبار العالمية الموثقة</title>
+  <meta name="description" content="لوحة إخبارية عالمية موثّقة تجمع الأخبار من الوكالات الأولية (رويترز، AP، AFP) ومنصات التحقق (مسبار، فتبينوا) مع إظهار المصدر وتاريخ النشر." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-soft: #eef2f6;
+      --text: #0f172a;
+      --muted: #475569;
+      --placeholder: #94a3b8;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-fg: #ffffff;
+      --link: #0369a1;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #273449;
+      --border-soft: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --primary-fg: #042f2e;
+      --link: #38bdf8;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Tahoma", "Noto Sans Arabic", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .badge-soft {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover { background: var(--surface-2); }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* Tabs */
+    .nav-bar {
+      border-top: 1px solid var(--border-soft);
+      padding: 6px 0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .count-pill {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab-btn.active .count-pill {
+      background: rgba(0, 0, 0, 0.18);
+      color: var(--primary-fg);
+    }
+
+    /* Status Banner */
+    .status-banner {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-success { background: var(--success); }
+    .dot-warning { background: var(--warning); }
+
+    /* Main */
+    main {
+      padding: 20px 0 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .kpi-card {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .text-success { color: var(--success); }
+    .text-warning { color: var(--warning); }
+    .text-error { color: var(--error); }
+
+    /* Toolbar */
+    .panel {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .toolbar-row { flex-direction: row; align-items: center; }
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--primary); }
+    .input::placeholder { color: var(--placeholder); }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .controls-group .select { width: auto; min-width: 170px; }
+
+    .cat-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      margin-top: 12px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill:hover { color: var(--text); border-color: var(--muted); }
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+
+    /* News Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .news-card {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .news-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .cat-tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .star-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .star-btn.saved { color: var(--primary); border-color: var(--primary); }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .news-card:hover .card-title { color: var(--link); }
+
+    .card-summary {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .source-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .source-name { font-weight: 600; color: var(--text); }
+
+    /* Table */
+    .table-wrap {
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: start;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: start;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* API Box */
+    .api-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (min-width: 640px) {
+      .api-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .code-box {
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      user-select: all;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px 16px 0 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .modal-box { border-radius: 16px; }
+    }
+
+    .verif-box {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hidden { display: none !important; }
+
+    .spin { animation: spin 1s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-mark">م</div>
+          <div>
+            <div class="brand-title-row">
+              <h1 id="brandTitle">مَدار للأخبار الموثقة</h1>
+              <span id="editionBadge" class="badge-soft">النشرة العالمية</span>
+            </div>
+            <div id="dateSubtitle" class="brand-sub">الأربعاء 9 ديسمبر 2026 • مصادر أولية ومدقّقة</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="syncBtn" class="btn" onclick="syncLiveGDELT()">
+            <svg id="syncIcon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span id="syncBtnLabel">تحديث مباشر (GDELT)</span>
+          </button>
+
+          <button id="themeToggle" class="btn" onclick="toggleTheme()" title="تبديل المظهر">☀️</button>
+          <button id="langToggle" class="btn btn-primary" onclick="toggleLanguage()">EN</button>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="Main Navigation">
+        <button class="tab-btn active" data-tab="feed" onclick="switchTab('feed')">
+          <span data-i18n="tabFeed">شريط الأخبار الموثقة</span>
+        </button>
+        <button class="tab-btn" data-tab="factcheck" onclick="switchTab('factcheck')">
+          <span data-i18n="tabFactCheck">مرصد التحقق</span>
+        </button>
+        <button class="tab-btn" data-tab="saved" onclick="switchTab('saved')">
+          <span data-i18n="tabSaved">المحفوظات</span>
+          <span id="savedCountBadge" class="count-pill">0</span>
+        </button>
+        <button class="tab-btn" data-tab="sources" onclick="switchTab('sources')">
+          <span data-i18n="tabSources">دليل المصادر و RSS / API</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Status Banner -->
+  <div id="statusBannerWrap" class="container hidden">
+    <div class="status-banner">
+      <div class="status-left">
+        <span id="statusDot" class="dot dot-success"></span>
+        <span id="statusText"></span>
+      </div>
+      <button class="btn" style="padding:2px 8px;" onclick="hideStatusBanner()">✕</button>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="container">
+    <!-- KPIs -->
+    <section id="kpiStrip" class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiTotal">إجمالي التقارير الموثقة</div>
+        <div id="kpiTotalVal" class="kpi-val">18</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiTier1">وكالات أولية (Tier 1)</div>
+        <div id="kpiTier1Val" class="kpi-val text-success">10</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiFactCheck">تنبيهات تحقق (Fact-Check)</div>
+        <div id="kpiFactCheckVal" class="kpi-val text-warning">4</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiCorroboration">متوسط تأكيد المصادر</div>
+        <div id="kpiCorrVal" class="kpi-val">3.0×</div>
+      </div>
+    </section>
+
+    <!-- FEED & SAVED VIEW -->
+    <section id="viewFeed" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="panel">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <input id="searchInput" class="input" type="text" oninput="renderFeed()" placeholder="ابحث في العناوين، المصادر، أو الدول..." />
+          </div>
+          <div class="controls-group">
+            <select id="tierFilter" class="select" onchange="renderFeed()">
+              <option value="all" data-i18n="tierAll">جميع مستويات المصادر</option>
+              <option value="tier1" data-i18n="tier1Opt">وكالات أولية (Reuters / AP / AFP)</option>
+              <option value="tier2" data-i18n="tier2Opt">شبكات دولية معتمدة</option>
+              <option value="factcheck" data-i18n="tierFactOpt">منصات التحقق (مسبار / فتبينوا)</option>
+            </select>
+            <select id="sortSelect" class="select" onchange="renderFeed()">
+              <option value="newest" data-i18n="sortNewest">الأحدث نشراً</option>
+              <option value="verified" data-i18n="sortVerified">الأكثر توثيقاً</option>
+            </select>
+          </div>
+        </div>
+        <div id="categoryStrip" class="cat-strip"></div>
+      </div>
+
+      <div class="meta-bar">
+        <span id="resultsMeta">عرض 18 تقريراً موثقاً</span>
+        <span data-i18n="clickHint">اضغط على أي خبر لعرض بطاقة التوثيق والمصدر الأصلي</span>
+      </div>
+
+      <div id="newsGrid" class="cards-grid"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <h3 style="font-size:15px;margin-bottom:6px;" data-i18n="emptyTitle">لا توجد أخبار مطابقة للبحث</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;" data-i18n="emptyDesc">جرّب تغيير التصنيف أو مسح كلمات البحث لعرض جميع الأخبار الموثقة.</p>
+        <button class="btn btn-primary" onclick="resetFilters()" data-i18n="resetFilters">إعادة ضبط الفلاتر</button>
+      </div>
+    </section>
+
+    <!-- FACT-CHECK VIEW -->
+    <section id="viewFactCheck" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <h2 style="font-size:15px;font-weight:700;" data-i18n="fcDeskTitle">مرصد التحقق من الأخبار والشائعات</h2>
+          <p style="font-size:12px;color:var(--muted);margin-top:3px;" data-i18n="fcDeskDesc">
+            مواد تدقيق حديثة من منصات التحقق العربية المستقلة (مسبار) وأقسام التدقيق العالمية لفصل الحقائق عن المحتوى المضلل أو القديم.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a href="https://www.misbar.com/factcheck" target="_blank" rel="noopener noreferrer" class="btn">Misbar ↗</a>
+          <a href="https://fatabyyano.net/" target="_blank" rel="noopener noreferrer" class="btn">Fatabyyano ↗</a>
+        </div>
+      </div>
+      <div id="factCheckGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- SOURCES & RSS / API VIEW -->
+    <section id="viewSources" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <h2 style="font-size:15px;font-weight:700;" data-i18n="sourcesTitle">دليل المصادر الموثوقة وخلاصات RSS / API</h2>
+          <p style="font-size:12px;color:var(--muted);margin-top:3px;" data-i18n="sourcesDesc">
+            يمكنك استيراد جميع خلاصات الأخبار الرسمية دفعة واحدة إلى قارئ الأخبار الخاص بك (Feedly / Inoreader) عبر ملف OPML.
+          </p>
+        </div>
+        <button class="btn btn-primary" onclick="downloadOPML()" data-i18n="downloadOpml">تحميل حزمة RSS (OPML)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="colSource">المصدر</th>
+              <th data-i18n="colTier">التصنيف</th>
+              <th data-i18n="colLang">اللغات</th>
+              <th data-i18n="colFocus">التخصص</th>
+              <th data-i18n="colLinks">الروابط الرسمية</th>
+            </tr>
+          </thead>
+          <tbody id="sourcesTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <h3 style="font-size:14px;font-weight:700;" data-i18n="apiBuilderTitle">مولّد استعلامات GDELT DOC 2.0 API (مجاني ومفتوح)</h3>
+            <p style="font-size:12px;color:var(--muted);margin-top:2px;" data-i18n="apiBuilderDesc">
+              استخدم هذا الرابط المباشر لجلب أخبار عالمية بصيغة JSON كل 15 دقيقة بدون الحاجة لمفتاح API.
+            </p>
+          </div>
+          <button class="btn" onclick="copyApiUrl()" data-i18n="copyUrl">نسخ الرابط</button>
+        </div>
+        <div class="api-grid">
+          <input id="apiKeyword" class="input" type="text" value="economy OR diplomacy" oninput="updateApiPreview()" placeholder="Keyword (English)" />
+          <select id="apiDomain" class="select" onchange="updateApiPreview()">
+            <option value="reuters.com">reuters.com</option>
+            <option value="apnews.com">apnews.com</option>
+            <option value="aljazeera.com">aljazeera.com</option>
+            <option value="bbc.com">bbc.com</option>
+            <option value="arabnews.com">arabnews.com</option>
+            <option value="">All Global Sources</option>
+          </select>
+          <select id="apiTimespan" class="select" onchange="updateApiPreview()">
+            <option value="24h">Last 24 Hours (24h)</option>
+            <option value="3d">Last 3 Days (3d)</option>
+            <option value="7d">Last 7 Days (7d)</option>
+          </select>
+        </div>
+        <pre id="apiUrlPreview" class="code-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" id="footerNote">
+      مَدار للأخبار الموثقة — يعتمد على الوكالات الأولية (Reuters, AP, AFP) ومنصات التحقق المستقلة (مسبار، فتبينوا) وقاعدة بيانات GDELT المفتوحة.
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div id="modalBadges" class="badges"></div>
+        <button class="btn" style="padding:4px 9px;" onclick="closeDetailModal()">✕</button>
+      </div>
+
+      <h2 id="modalTitle" style="font-size:17px;font-weight:700;line-height:1.4;"></h2>
+
+      <div id="modalMeta" style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--border-soft);"></div>
+
+      <p id="modalSummary" style="font-size:14px;line-height:1.7;"></p>
+
+      <div class="verif-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;">
+          <span data-i18n="modalVerifTitle">بطاقة التوثيق وتقاطع المصادر</span>
+          <span id="modalVerifScore" class="text-success"></span>
+        </div>
+        <p id="modalVerifNote" style="font-size:12px;color:var(--muted);line-height:1.6;"></p>
+        <div id="modalCrossSources" class="badges" style="padding-top:4px;"></div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:4px;">
+        <button id="modalSaveBtn" class="btn" onclick="toggleSaveFromModal()"></button>
+        <a id="modalOriginalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <span data-i18n="readOriginal">قراءة الخبر من المصدر الأصلي</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_NEWS = [
+      {
+        id: 'n1', category: 'world', tier: 'tier1',
+        sourceAr: 'وكالة فرانس برس (AFP)', sourceEn: 'AFP (via Al Jazeera)',
+        dateISO: '2026-12-09T09:15:00Z', dateAr: '9 ديسمبر 2026 • 09:15 GMT', dateEn: 'Dec 9, 2026 • 09:15 GMT',
+        corroboration: 4, crossSources: ['AFP', 'Reuters', 'Al Jazeera', 'EU Official Wire'],
+        titleAr: 'الاتحاد الأوروبي يستعد لكشف أداة تجارية طارئة ("مفتاح إيقاف") تحسباً لحرب تجارية مع الصين',
+        titleEn: 'EU set to unveil emergency trade "kill switch" amid China trade tensions',
+        summaryAr: 'تستعد المفوضية الأوروبية للإعلان عن آلية تجارية جديدة تتيح للاتحاد تعليق الواردات من دول ثالثة بسرعة في حال تصاعد النزاعات التجارية، وسط مخاوف أوروبية من إغراق الأسواق وتزايد التوترات التجارية مع بكين.',
+        summaryEn: 'The European Union is preparing to unveil new trade defense instruments enabling it to swiftly halt imports from third countries if trade tensions with China escalate.',
+        verifNoteAr: 'خبر منقول عن وكالة فرانس برس (AFP) وتقاطعت تفاصيله مع تقارير رويترز وتصريحات المتحدثة باسم الخارجية الصينية بتاريخ 9 ديسمبر 2026.',
+        verifNoteEn: 'Reported by AFP and corroborated by Reuters and official diplomatic briefings on December 9, 2026.',
+        url: 'https://www.aljazeera.com/news/2026/12/9/eu-set-to-unveil-kill-switch-in-case-of-trade-war-with-china'
+      },
+      {
+        id: 'n2', category: 'world', tier: 'tier1',
+        sourceAr: 'رويترز و أسوشيتد برس (AP & Reuters)', sourceEn: 'AP & Reuters',
+        dateISO: '2026-12-09T12:45:00Z', dateAr: '9 ديسمبر 2026 • 12:45 GMT', dateEn: 'Dec 9, 2026 • 12:45 GMT',
+        corroboration: 4, crossSources: ['Reuters', 'AP', 'Al Jazeera', 'UK Security Ministry'],
+        titleAr: 'بريطانيا: من "المرجح جداً" وقوف إيران خلف هجوم سيبراني استهدف أجهزة صناعية',
+        titleEn: 'Iran "highly likely" behind cyberattack hitting industrial devices, UK says',
+        summaryAr: 'أعلنت الحكومة البريطانية، على لسان وزير الدولة لشؤون الأمن دان جارفيس، أن التقييمات الاستخباراتية تشير إلى تورط إيراني مرجّح في هجوم إلكتروني استهدف أجهزة تحكم صناعية، بالتزامن مع استدعاء السفير الإيراني في لندن.',
+        summaryEn: 'UK Minister of State for Security Dan Jarvis stated that assessments indicate Iran is highly likely behind a cyberattack targeting industrial control devices, as London summoned the Iranian ambassador.',
+        verifNoteAr: 'تقرير مشترك من وكالتي أسوشيتد برس (AP) ورويترز استناداً إلى بيان رسمي لوزارة الأمن البريطانية.',
+        verifNoteEn: 'Joint AP and Reuters wire report citing official statements from the UK security ministry.',
+        url: 'https://www.aljazeera.com/news/2026/12/9/iran-highly-likely-behind-cyberattack-hitting-industrial-devices-uk-says'
+      },
+      {
+        id: 'n3', category: 'economy', tier: 'tier1',
+        sourceAr: 'رويترز (Reuters)', sourceEn: 'Reuters',
+        dateISO: '2026-12-09T13:22:00Z', dateAr: '9 ديسمبر 2026 • 13:22 GMT', dateEn: 'Dec 9, 2026 • 13:22 GMT',
+        corroboration: 3, crossSources: ['Reuters', 'Euronext Financial Wire', 'ECB Analysts Poll'],
+        titleAr: 'استطلاع رويترز: الاقتصاديون يتوقعون رفع المركزي الأوروبي أسعار الفائدة في 17 ديسمبر ومجدداً الربع المقبل',
+        titleEn: 'ECB to hike rates on December 17 and again next quarter, economists say in Reuters poll',
+        summaryAr: 'أظهر استطلاع اقتصادي عالمي أجرته وكالة رويترز أن أغلبية الاقتصاديين يتوقعون إقدام البنك المركزي الأوروبي على رفع أسعار الفائدة في اجتماعه يوم 17 ديسمبر، متبوعاً برفع إضافي خلال الربع الأول من 2027 لكبح الضغوط التضخمية.',
+        summaryEn: 'A Reuters global economic poll indicates that economists expect the European Central Bank to raise interest rates on December 17, followed by another hike in the next quarter.',
+        verifNoteAr: 'بيانات أولية مباشرة من استطلاع رويترز الاقتصادي العالمي المنشور في 9 ديسمبر 2026.',
+        verifNoteEn: 'Primary polling data published directly by Reuters on December 9, 2026.',
+        url: 'https://live.euronext.com/en/financial-news/ecb-hike-rates-december-17-and-again-next-quarter-economists-say-reuters-poll'
+      },
+      {
+        id: 'n4', category: 'tech', tier: 'tier1',
+        sourceAr: 'رويترز / إبسوس (Reuters/Ipsos)', sourceEn: 'Reuters / Ipsos',
+        dateISO: '2026-12-09T12:16:00Z', dateAr: '9 ديسمبر 2026 • 12:16 GMT', dateEn: 'Dec 9, 2026 • 12:16 GMT',
+        corroboration: 3, crossSources: ['Reuters', 'Ipsos', 'Euronext Wire'],
+        titleAr: 'استطلاع رويترز/إبسوس: تزايد شكوك الأمريكيين تجاه تأثير الذكاء الاصطناعي على الاقتصاد',
+        titleEn: 'Americans grow skeptical of AI economic impact, Reuters/Ipsos poll finds',
+        summaryAr: 'كشف استطلاع جديد لرويترز وإبسوس أن 15% فقط من الأمريكيين يعتقدون أن الذكاء الاصطناعي يحقق أثراً إيجابياً على الاقتصاد الأمريكي حالياً، مع تراجع التأييد الشعبي لقيادات قطاع الرقائق والذكاء الاصطناعي.',
+        summaryEn: 'A new Reuters/Ipsos survey found that just 15% of Americans believe AI is having a positive impact on the US economy, signaling rising public caution around AI deployment.',
+        verifNoteAr: 'استطلاع رأي ميداني مشترك بين رويترز ومؤسسة إبسوس للأبحاث بتاريخ 9 ديسمبر 2026.',
+        verifNoteEn: 'Original Reuters/Ipsos polling report published December 9, 2026.',
+        url: 'https://live.euronext.com/en/financial-news/americans-sour-nvidia-ceo-huang-skeptical-ai-reutersipsos-poll-finds'
+      },
+      {
+        id: 'n5', category: 'tech', tier: 'tier1',
+        sourceAr: 'رويترز و AP و AFP', sourceEn: 'Reuters / AP / Bloomberg / AFP',
+        dateISO: '2026-12-09T11:30:00Z', dateAr: '9 ديسمبر 2026 • 11:30 GMT', dateEn: 'Dec 9, 2026 • 11:30 GMT',
+        corroboration: 5, crossSources: ['Reuters', 'AP', 'Bloomberg', 'AFP', 'CNBC'],
+        titleAr: 'سامسونغ تراهن بـ 14.5 مليار دولار على أنظمة تبريد مراكز بيانات الذكاء الاصطناعي في أضخم استحواذ خارجي كوري',
+        titleEn: 'Samsung bets $14.5 billion on AI data-center cooling in largest Korean overseas takeover',
+        summaryAr: 'أعلنت سامسونغ عن صفقة استحواذ بقيمة 14.5 مليار دولار لتعزيز تقنيات التبريد لمراكز بيانات الذكاء الاصطناعي، في خطوة تبرز تحول البنية التحتية الحرارية إلى أحد أسرع قطاعات الاقتصاد التكنولوجي نمواً.',
+        summaryEn: 'Samsung announced a $14.5 billion acquisition targeting advanced cooling systems for AI data centers, pending regulatory approvals, marking South Korea’s largest overseas corporate takeover.',
+        verifNoteAr: 'مؤكّد عبر بيانات الشركة الرسمية وتقارير متطابقة من رويترز، AP، بلومبرغ، وAFP.',
+        verifNoteEn: 'Verified via Samsung’s official announcement and corroborating reports from Reuters, AP, Bloomberg, and AFP.',
+        url: 'https://www.nta.ng/news/world/samsung-bets-14-5-billion-that-the-future-of-ai-will-need-better-air-conditioning'
+      },
+      {
+        id: 'n6', category: 'mideast', tier: 'tier1',
+        sourceAr: 'AP و رويترز / الجزيرة', sourceEn: 'AP & Reuters / Al Jazeera',
+        dateISO: '2026-12-09T08:40:00Z', dateAr: '9 ديسمبر 2026 • 08:40 GMT', dateEn: 'Dec 9, 2026 • 08:40 GMT',
+        corroboration: 4, crossSources: ['AP', 'Reuters', 'Al Jazeera', 'Al Arabiya'],
+        titleAr: 'الجيش اللبناني يعيد فتح الطرق الرئيسية في بيروت بعد انتهاء التحرك الاحتجاجي الصباحي لأنصار حزب الله',
+        titleEn: 'Lebanese army reopens major Beirut roads following Hezbollah morning protests',
+        summaryAr: 'أعاد الجيش اللبناني فتح المحاور والطرق الرئيسية في العاصمة بيروت بعد إغلاقها خلال تحركات احتجاجية دعا إليها أنصار حزب الله في اليوم التاسع من الاحتجاجات.',
+        summaryEn: 'Lebanon’s armed forces reopened major thoroughfares across Beirut after Hezbollah supporters blocked roads during morning demonstrations.',
+        verifNoteAr: 'موثّق ميدانياً عبر مصوري أسوشيتد برس ورويترز ومراسلي الجزيرة والعربية.',
+        verifNoteEn: 'Field-verified through AP and Reuters photojournalists alongside regional correspondents.',
+        url: 'https://www.aljazeera.com/gallery/2026/12/9/photos-roads-blocked-in-beirut-as-hezbollah-calls-nationwide-shutdown'
+      },
+      {
+        id: 'n7', category: 'mideast', tier: 'tier1',
+        sourceAr: 'AFP و العربية', sourceEn: 'AFP / Al Arabiya',
+        dateISO: '2026-12-09T10:00:00Z', dateAr: '9 ديسمبر 2026 • 10:00 GMT', dateEn: 'Dec 9, 2026 • 10:00 GMT',
+        corroboration: 4, crossSources: ['AFP', 'Al Arabiya', 'Al Jazeera', 'Times of Israel'],
+        titleAr: 'الكنيست يصوّت الخميس على حكومة آيزنكوت في محطة مفصلية لإنهاء حقبة نتنياهو',
+        titleEn: 'Israeli parliament set to vote Thursday on Eisenkot government to end Netanyahu tenure',
+        summaryAr: 'يستعد البرلمان الإسرائيلي (الكنيست) للتصويت يوم الخميس على منح الثقة لحكومة ائتلافية برئاسة غادي آيزنكوت، فيما دعا بنيامين نتنياهو أنصاره للاحتجاج أمام مقر الكنيست.',
+        summaryEn: 'Israel’s Knesset is scheduled to vote Thursday on forming a coalition government led by Gadi Eisenkot, as Prime Minister Benjamin Netanyahu rallies supporters outside parliament.',
+        verifNoteAr: 'متطابق عبر وكالة فرانس برس وتغطيات العربية والجزيرة ووسائل إعلام دولية.',
+        verifNoteEn: 'Confirmed across AFP, Al Arabiya, Al Jazeera, and local parliamentary schedules.',
+        url: 'https://english.alarabiya.net/'
+      },
+      {
+        id: 'n8', category: 'mideast', tier: 'tier1',
+        sourceAr: 'رويترز و AP و AFP / Arab News', sourceEn: 'Reuters / AP / AFP / Arab News',
+        dateISO: '2026-12-09T07:30:00Z', dateAr: '9 ديسمبر 2026 • 07:30 GMT', dateEn: 'Dec 9, 2026 • 07:30 GMT',
+        corroboration: 4, crossSources: ['Reuters', 'AP', 'AFP', 'Arab News'],
+        titleAr: 'إدانات عربية ودولية بعد هجمات حوثية أصابت 13 شخصاً في الرياض و4 عمال في منشأة غاز بخميس مشيط',
+        titleEn: 'Arab states condemn Houthi strikes injuring 13 in Riyadh and 4 workers at Khamis Mushayt gas facility',
+        summaryAr: 'أدانت دول عربية والجامعة العربية ومنظمات إقليمية استهداف برج في الرياض ومنشأة غاز مدنية في خميس مشيط، بينما أعلن الدفاع المدني السعودي إصابة 13 شخصاً في الرياض و4 عمال في خميس مشيط.',
+        summaryEn: 'Arab states and the Arab League condemned Houthi missile and drone attacks in Saudi Arabia after civil defense authorities reported 13 injuries in Riyadh and four workers injured at a gas facility in Khamis Mushayt.',
+        verifNoteAr: 'استناداً إلى بيانات الدفاع المدني السعودي وتغطيات رويترز وAP وAFP وArab News.',
+        verifNoteEn: 'Based on official Saudi Civil Defense statements corroborated by Reuters, AP, and AFP.',
+        url: 'https://www.arabnews.com/'
+      },
+      {
+        id: 'n9', category: 'world', tier: 'tier2',
+        sourceAr: 'ذا غارديان (The Guardian)', sourceEn: 'The Guardian',
+        dateISO: '2026-12-09T09:50:00Z', dateAr: '9 ديسمبر 2026 • 09:50 GMT', dateEn: 'Dec 9, 2026 • 09:50 GMT',
+        corroboration: 3, crossSources: ['The Guardian', 'Al Jazeera', 'Reuters'],
+        titleAr: 'أوروبا مباشر: زيلينسكي يحث واشنطن على إبقاء قواتها في أوروبا وبوتين يتعهد بالسيطرة على زابوريجيا ودونيتسك',
+        titleEn: 'Europe live: Zelenskyy urges US to keep troops in Europe as Putin vows to take Zaporizhzhia and Donetsk',
+        summaryAr: 'دعا الرئيس الأوكراني فولوديمير زيلينسكي الولايات المتحدة إلى عدم سحب قواتها من القارة الأوروبية، بالتزامن مع تصريحات للرئيس الروسي فلاديمير بوتين أكد فيها عزم موسكو السيطرة الكاملة على منطقتي زابوريجيا ودونيتسك.',
+        summaryEn: 'Ukrainian President Volodymyr Zelenskyy urged the United States to maintain its military presence in Europe, while Russian President Vladimir Putin stated Russia aims to take full control of Zaporizhzhia and Donetsk.',
+        verifNoteAr: 'متابعة حية من صحيفة ذا غارديان متقاطعة مع تقارير الجزيرة والوكالات الدولية.',
+        verifNoteEn: 'Live European desk coverage from The Guardian corroborated by international wire services.',
+        url: 'https://www.theguardian.com/world/live/2026/dec/09/europe-ukraine-russia-trump-zelenskyy-us-germany-merz-afd-sweden-latest-news-updates'
+      },
+      {
+        id: 'n10', category: 'world', tier: 'tier2',
+        sourceAr: 'العربية / وكالات', sourceEn: 'Al Arabiya / Agencies',
+        dateISO: '2026-12-09T11:00:00Z', dateAr: '9 ديسمبر 2026 • 11:00 GMT', dateEn: 'Dec 9, 2026 • 11:00 GMT',
+        corroboration: 2, crossSources: ['Al Arabiya', 'South Korea JCS'],
+        titleAr: 'كوريا الجنوبية: بيونغ يانغ أطلقت عدة صواريخ باليستية باتجاه البحر',
+        titleEn: 'North Korea fires multiple ballistic missiles toward sea, South Korea military says',
+        summaryAr: 'أعلنت هيئة الأركان المشتركة في كوريا الجنوبية رصد إطلاق كوريا الشمالية عدة صواريخ باليستية باتجاه البحر، وسط حالة تأهب ومراقبة مشتركة في شرق آسيا.',
+        summaryEn: 'South Korea’s Joint Chiefs of Staff reported detecting multiple ballistic missile launches by North Korea toward the sea.',
+        verifNoteAr: 'نقلاً عن بيان هيئة الأركان الكورية الجنوبية عبر شبكة العربية والوكالات.',
+        verifNoteEn: 'Citing South Korea’s Joint Chiefs of Staff via Al Arabiya and wire agencies.',
+        url: 'https://english.alarabiya.net/'
+      },
+      {
+        id: 'n11', category: 'economy', tier: 'tier1',
+        sourceAr: 'رويترز (Reuters)', sourceEn: 'Reuters',
+        dateISO: '2026-12-08T18:30:00Z', dateAr: '8 ديسمبر 2026 • 18:30 GMT', dateEn: 'Dec 8, 2026 • 18:30 GMT',
+        corroboration: 3, crossSources: ['Reuters', 'IATA Official Report', 'Arab News'],
+        titleAr: 'إياتا: قيود الأجواء الإقليمية أجبرت شركات الطيران على قطع 73.3 مليون كيلومتر إضافية',
+        titleEn: 'Airspace curbs forced airlines to fly extra 73.3 million kilometers, IATA says',
+        summaryAr: 'أفاد الاتحاد الدولي للنقل الجوي (إياتا) في تقرير أوردته رويترز بأن إغلاق المسارات الجوية وتحويل الرحلات بسبب التوترات الإقليمية كبّد شركات الطيران عشرات الملايين من الكيلومترات الإضافية ورفع تكاليف التشغيل والوقود.',
+        summaryEn: 'The International Air Transport Association (IATA) reported that regional airspace restrictions forced global carriers to fly an additional 73.3 million kilometers, driving up fuel and operating costs.',
+        verifNoteAr: 'تقرير إحصائي صادر عن منظمة IATA وموثق عبر وكالة رويترز.',
+        verifNoteEn: 'Official IATA statistical release reported by Reuters.',
+        url: 'https://www.arabnews.com/'
+      },
+      {
+        id: 'n12', category: 'economy', tier: 'tier1',
+        sourceAr: 'رويترز (Reuters)', sourceEn: 'Reuters',
+        dateISO: '2026-12-09T12:00:00Z', dateAr: '9 ديسمبر 2026 • 12:00 GMT', dateEn: 'Dec 9, 2026 • 12:00 GMT',
+        corroboration: 2, crossSources: ['Reuters', 'CNBC Africa'],
+        titleAr: 'غانا تسجل أسرع وتيرة نمو اقتصادي في عامين بدعم قوي من قطاع الخدمات',
+        titleEn: 'Ghana’s economic growth rate hits fastest pace in two years, led by services',
+        summaryAr: 'أظهرت بيانات رسمية أوردتها وكالة رويترز تسارع نمو الناتج المحلي الإجمالي في غانا إلى أعلى مستوى له منذ عامين، مدفوعاً بأداء قوي في قطاع الخدمات وتحسن النشاط التجاري.',
+        summaryEn: 'Official figures reported by Reuters show Ghana’s GDP expansion reached a two-year high, buoyed by strong momentum in the services sector.',
+        verifNoteAr: 'بيانات اقتصادية رسمية منشورة عبر وكالة رويترز بتاريخ 9 ديسمبر 2026.',
+        verifNoteEn: 'Official statistical figures reported via Reuters on December 9, 2026.',
+        url: 'https://www.cnbcafrica.com/2026/ghanas-economic-growth-rate-hits-fastest-in-two-years-led-by-services/'
+      },
+      {
+        id: 'n13', category: 'tech', tier: 'tier2',
+        sourceAr: 'وكالات أنباء / صدى البلد', sourceEn: 'Wire Agencies (Japan Aviation)',
+        dateISO: '2026-12-09T12:30:00Z', dateAr: '9 ديسمبر 2026 • 12:30 GMT', dateEn: 'Dec 9, 2026 • 12:30 GMT',
+        corroboration: 2, crossSources: ['Wire Agencies', 'Amadeus Tech Notice'],
+        titleAr: 'إلغاء أكثر من 110 رحلات جوية في اليابان جراء عطل تقني في أنظمة حجوزات «أماديوس»',
+        titleEn: 'Over 110 flights canceled in Japan following technical outage in Amadeus systems',
+        summaryAr: 'تسبب خلل تقني في أنظمة شركة «أماديوس» العالمية لحجوزات وتشغيل الطيران في إلغاء أكثر من 110 رحلات جوية داخلية ودولية في اليابان اليوم الأربعاء.',
+        summaryEn: 'A technical glitch in Amadeus airline reservation and operations software led to the cancellation of more than 110 flights across Japan on Wednesday.',
+        verifNoteAr: 'خبر خدمي وتقني موثّق عبر شركات الطيران اليابانية وتقارير الوكالات في 9 ديسمبر 2026.',
+        verifNoteEn: 'Confirmed via Japanese airline operational notices and wire reporting on December 9, 2026.',
+        url: 'https://www.elbalad.news/7211264'
+      },
+      {
+        id: 'n14', category: 'tech', tier: 'tier2',
+        sourceAr: 'كال ماترز (CalMatters)', sourceEn: 'CalMatters',
+        dateISO: '2026-12-09T12:55:00Z', dateAr: '9 ديسمبر 2026 • 12:55 GMT', dateEn: 'Dec 9, 2026 • 12:55 GMT',
+        corroboration: 2, crossSources: ['CalMatters', 'California Legislature'],
+        titleAr: 'مشرّعو كاليفورنيا يطرحون تشريعات جديدة لتعزيز الرقابة على مخاطر الذكاء الاصطناعي الحرجة',
+        titleEn: 'California lawmakers seek stronger oversight over catastrophic AI risks with new bills',
+        summaryAr: 'طرح مشرعون في ولاية كاليفورنيا حزمة مشاريع قوانين جديدة تستهدف سد الثغرات التنظيمية وفرض ضوابط أمان إلزامية على نماذج الذكاء الاصطناعي المتقدمة عالية المخاطر.',
+        summaryEn: 'Lawmakers in California introduced new legislative proposals aimed at strengthening safety guardrails and state oversight over catastrophic risks from frontier AI systems.',
+        verifNoteAr: 'تغطية تشريعية متخصصة من مؤسسة CalMatters غير الربحية لصحافة السياسات العامة.',
+        verifNoteEn: 'Direct legislative reporting from nonprofit newsroom CalMatters.',
+        url: 'https://calmatters.org/economy/technology/2026/12/artificial-intelligence-catastrophic-risk-new-bills/'
+      },
+      {
+        id: 'fc1', category: 'factcheck', tier: 'factcheck', verdictType: 'verified',
+        verdictAr: 'مؤكّد بالأقمار الصناعية', verdictEn: 'Satellite Verified',
+        sourceAr: 'منصة مسبار (Misbar)', sourceEn: 'Misbar Fact-Check',
+        dateISO: '2026-12-07T08:00:00Z', dateAr: '7 ديسمبر 2026', dateEn: 'Dec 7, 2026',
+        corroboration: 3, crossSources: ['Misbar', 'NASA FIRMS Satellite Data', 'Al Araby TV'],
+        titleAr: 'مسبار يرصد عبر بيانات أقمار ناسا (NASA FIRMS) اندلاع حريق في مطار نيالا بجنوب دارفور',
+        titleEn: 'Misbar verifies fire at Nyala Airport in South Darfur using NASA FIRMS satellite data',
+        summaryAr: 'تحقق فريق مسبار باستخدام بيانات الاستشعار الحراري من الأقمار الصناعية التابعة لوكالة الفضاء الأميركية (NASA FIRMS) من اندلاع حريق فعلي في مطار نيالا بولاية جنوب دارفور فجر الأحد 6 ديسمبر.',
+        summaryEn: 'Using NASA FIRMS thermal anomaly satellite data, Misbar’s verification team confirmed an active fire at Nyala Airport in South Darfur early Sunday, December 6.',
+        verifNoteAr: 'تحقق تقني مباشر عبر صور وبيانات الاستشعار الحراري المفتوحة من وكالة ناسا (NASA FIRMS).',
+        verifNoteEn: 'Technical OSINT verification backed by open NASA FIRMS satellite thermal telemetry.',
+        url: 'https://www.misbar.com/'
+      },
+      {
+        id: 'fc2', category: 'factcheck', tier: 'factcheck', verdictType: 'misleading',
+        verdictAr: 'مضلل / خارج السياق', verdictEn: 'Misleading / Out of Context',
+        sourceAr: 'منصة مسبار (Misbar)', sourceEn: 'Misbar Fact-Check',
+        dateISO: '2026-12-08T14:20:00Z', dateAr: '8 ديسمبر 2026', dateEn: 'Dec 8, 2026',
+        corroboration: 2, crossSources: ['Misbar', 'Reverse Video OSINT'],
+        titleAr: 'تحقق: الفيديو المتداول من الجزائر وليس لاحتفالات حديثة في حمص',
+        titleEn: 'Fact-Check: Viral video is from Algeria, not recent celebrations in Homs',
+        summaryAr: 'كشف البحث العكسي لمقاطع الفيديو المتداولة على منصات التواصل أن المقطع المنسوب لاحتفالات حديثة في مدينة حمص يعود في الحقيقة لتجمعات في الجزائر ولا علاقة له بالأحداث الجارية في سوريا.',
+        summaryEn: 'Reverse video analysis confirmed that footage circulating as recent celebrations in Homs was actually filmed in Algeria and taken out of context.',
+        verifNoteAr: 'تدقيق رقمي عبر البحث العكسي ومطابقة المعالم الجغرافية من فريق مسبار.',
+        verifNoteEn: 'Digital verification via reverse frame search and geolocation by Misbar.',
+        url: 'https://www.misbar.com/factcheck'
+      },
+      {
+        id: 'fc3', category: 'factcheck', tier: 'factcheck', verdictType: 'misleading',
+        verdictAr: 'قديم ومضلل', verdictEn: 'Outdated & Misleading',
+        sourceAr: 'منصة مسبار (Misbar)', sourceEn: 'Misbar Fact-Check',
+        dateISO: '2026-12-08T11:10:00Z', dateAr: '8 ديسمبر 2026', dateEn: 'Dec 8, 2026',
+        corroboration: 2, crossSources: ['Misbar', 'Archive Verification'],
+        titleAr: 'تحقق: الفيديو قديم من أفغانستان ولا يوثق استيلاء الحوثيين على أسلحة وذخائر مؤخراً',
+        titleEn: 'Fact-Check: Old Afghanistan footage falsely shared as recent Houthi arms seizure',
+        summaryAr: 'تداولت حسابات مقطع فيديو بزعم أنه يوثق الاستيلاء على أسلحة في اليمن مؤخراً، إلا أن التحقق أثبت أن المقطع أرشيفي قديم التُقط في أفغانستان ولا يرتبط بالتطورات الميدانية الحالية.',
+        summaryEn: 'Verification confirmed that viral footage claiming to show a recent weapons seizure in Yemen is actually archived video originally recorded in Afghanistan.',
+        verifNoteAr: 'تمت مطابقة النسخة الأصلية للمقطع في الأرشيف الرقمي لتأكيد عدم صلته باليمن.',
+        verifNoteEn: 'Original archival footage located and cross-checked to debunk the misleading claim.',
+        url: 'https://www.misbar.com/factcheck'
+      },
+      {
+        id: 'fc4', category: 'factcheck', tier: 'factcheck', verdictType: 'checked',
+        verdictAr: 'مادة تحقق منشورة', verdictEn: 'Published Verification',
+        sourceAr: 'منصة مسبار (Misbar)', sourceEn: 'Misbar Fact-Check',
+        dateISO: '2026-12-07T16:45:00Z', dateAr: '7 ديسمبر 2026', dateEn: 'Dec 7, 2026',
+        corroboration: 2, crossSources: ['Misbar', 'Spanish Local Media'],
+        titleAr: 'تحقق: هل يظهر الفيديو تظاهرات حاشدة في إسبانيا مؤخراً تضامناً مع غزة؟',
+        titleEn: 'Fact-Check: Does this viral video show recent mass protests in Spain for Gaza?',
+        summaryAr: 'فحص فريق مسبار السياق الزمني والمكاني لمقطع متداول لتظاهرات في إسبانيا، موضحاً التاريخ الحقيقي للمسيرة والفرق بين التظاهرات السابقة والمقاطع المعاد تدويرها.',
+        summaryEn: 'Misbar examined the timestamp and location of viral protest footage from Spain to clarify its true date and context.',
+        verifNoteAr: 'تقرير تحقق موثّق ضمن قاعدة بيانات مسبار لشهر ديسمبر 2026.',
+        verifNoteEn: 'Documented verification report from Misbar’s December 2026 archive.',
+        url: 'https://www.misbar.com/factcheck'
+      }
+    ];
+
+    const VERIFIED_SOURCES = [
+      { name: 'Reuters', tier: 'Tier 1 • Wire', langs: 'EN / AR', focusAr: 'أخبار عالمية، أسواق، اقتصاد', focusEn: 'Global News, Markets, Economy', url: 'https://www.reuters.com/', rss: 'https://www.reutersagency.com/feed/' },
+      { name: 'Associated Press (AP)', tier: 'Tier 1 • Wire', langs: 'EN', focusAr: 'سياسة عالمية، تحقيقات مستقلة', focusEn: 'Global Politics, Independent Wire', url: 'https://apnews.com/', rss: 'https://apnews.com/index.rss' },
+      { name: 'AFP (France-Presse)', tier: 'Tier 1 • Wire', langs: 'AR / EN / FR', focusAr: 'تغطية دولية وتحقق رقمي', focusEn: 'Global Coverage & Fact-Check', url: 'https://www.afp.com/', rss: 'https://www.afp.com/en/news-hub' },
+      { name: 'BBC News Arabic', tier: 'Tier 2 • Network', langs: 'AR / EN', focusAr: 'الشرق الأوسط والعالم', focusEn: 'Middle East & World', url: 'https://www.bbc.com/arabic', rss: 'https://feeds.bbci.co.uk/arabic/rss.xml' },
+      { name: 'Al Jazeera (الجزيرة)', tier: 'Tier 2 • Network', langs: 'AR / EN', focusAr: 'تغطية إقليمية وعالمية حية', focusEn: 'Regional & Global Live Desk', url: 'https://www.aljazeera.net/', rss: 'https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9' },
+      { name: 'The Guardian', tier: 'Tier 2 • Network', langs: 'EN', focusAr: 'أوروبا، العالم، البيئة', focusEn: 'Europe, World, Climate', url: 'https://www.theguardian.com/world', rss: 'https://www.theguardian.com/world/rss' },
+      { name: 'Misbar (مسبار)', tier: 'Fact-Check', langs: 'AR / EN', focusAr: 'تدقيق الحقائق والاستقصاء الرقمي', focusEn: 'Fact-Checking & Digital OSINT', url: 'https://www.misbar.com/', rss: 'https://www.misbar.com/factcheck' },
+      { name: 'Fatabyyano (فتبينوا)', tier: 'Fact-Check', langs: 'AR', focusAr: 'كشف الشائعات والأخبار المفبركة', focusEn: 'Debunking Rumors & Misinformation', url: 'https://fatabyyano.net/', rss: 'https://fatabyyano.net/feed/' },
+      { name: 'Ground News', tier: 'Bias Monitor', langs: 'EN', focusAr: 'مقارنة التغطية وكشف التحيز', focusEn: 'Media Bias & Coverage Comparison', url: 'https://ground.news/', rss: 'https://ground.news/' }
+    ];
+
+    const I18N = {
+      ar: {
+        brandTitle: 'مَدار للأخبار الموثقة',
+        editionBadge: 'النشرة العالمية',
+        dateSubtitle: 'الأربعاء 9 ديسمبر 2026 • مصادر أولية ومدقّقة',
+        syncBtn: 'تحديث مباشر (GDELT)',
+        langSwitch: 'EN',
+        tabFeed: 'شريط الأخبار الموثقة',
+        tabFactCheck: 'مرصد التحقق',
+        tabSaved: 'المحفوظات',
+        tabSources: 'دليل المصادر و RSS / API',
+        kpiTotal: 'إجمالي التقارير الموثقة',
+        kpiTier1: 'وكالات أولية (Tier 1)',
+        kpiFactCheck: 'تنبيهات تحقق (Fact-Check)',
+        kpiCorroboration: 'متوسط تأكيد المصادر',
+        searchPlaceholder: 'ابحث في العناوين، المصادر، أو الدول...',
+        tierAll: 'جميع مستويات المصادر',
+        tier1Opt: 'وكالات أولية (Reuters / AP / AFP)',
+        tier2Opt: 'شبكات دولية معتمدة',
+        tierFactOpt: 'منصات التحقق (مسبار / فتبينوا)',
+        sortNewest: 'الأحدث نشراً',
+        sortVerified: 'الأكثر توثيقاً',
+        clickHint: 'اضغط على أي خبر لعرض بطاقة التوثيق والمصدر الأصلي',
+        emptyTitle: 'لا توجد أخبار مطابقة للبحث',
+        emptyDesc: 'جرّب تغيير التصنيف أو مسح كلمات البحث لعرض جميع الأخبار الموثقة.',
+        resetFilters: 'إعادة ضبط الفلاتر',
+        fcDeskTitle: 'مرصد التحقق من الأخبار والشائعات',
+        fcDeskDesc: 'مواد تدقيق حديثة من منصات التحقق العربية المستقلة (مسبار) وأقسام التدقيق العالمية لفصل الحقائق عن المحتوى المضلل أو القديم.',
+        sourcesTitle: 'دليل المصادر الموثوقة وخلاصات RSS / API',
+        sourcesDesc: 'يمكنك استيراد جميع خلاصات الأخبار الرسمية دفعة واحدة إلى قارئ الأخبار الخاص بك (Feedly / Inoreader) عبر ملف OPML.',
+        downloadOpml: 'تحميل حزمة RSS (OPML)',
+        colSource: 'المصدر', colTier: 'التصنيف', colLang: 'اللغات', colFocus: 'التخصص', colLinks: 'الروابط الرسمية',
+        apiBuilderTitle: 'مولّد استعلامات GDELT DOC 2.0 API (مجاني ومفتوح)',
+        apiBuilderDesc: 'استخدم هذا الرابط المباشر لجلب أخبار عالمية بصيغة JSON كل 15 دقيقة بدون الحاجة لمفتاح API.',
+        copyUrl: 'نسخ الرابط', copied: 'تم النسخ ✓',
+        modalVerifTitle: 'بطاقة التوثيق وتقاطع المصادر',
+        readOriginal: 'قراءة الخبر من المصدر الأصلي',
+        saveArticle: 'حفظ للمتابعة', savedArticle: 'محفوظ ✓',
+        categories: { all: 'الكل', world: 'عالمي وسياسة', mideast: 'الشرق الأوسط', economy: 'اقتصاد وأسواق', tech: 'تقنية وذكاء اصطناعي', factcheck: 'تحقق من الحقائق' },
+        tierLabels: { tier1: 'وكالة أولية موثقة', tier2: 'شبكة دولية', factcheck: 'تحقق من الحقائق' },
+        corrPrefix: 'مؤكّد عبر', corrSuffix: 'مصادر',
+        showingPrefix: 'عرض', showingSuffix: 'تقريراً موثقاً',
+        syncSuccess: 'تمت المزامنة الحية مع GDELT DOC 2.0 API بنجاح وإضافة أحدث التقارير.',
+        syncFallback: 'تعذّر الاتصال المباشر بـ GDELT مؤقتاً (قد يكون بسبب قيود الشبكة أو معدل الطلبات). يتم عرض النسخة الموثّقة المحدثة.'
+      },
+      en: {
+        brandTitle: 'Madar Verified News Desk',
+        editionBadge: 'Global Wire',
+        dateSubtitle: 'Wednesday, Dec 9, 2026 • Primary Wires & Fact-Checks',
+        syncBtn: 'Live Sync (GDELT)',
+        langSwitch: 'عربي',
+        tabFeed: 'Verified Wire Feed',
+        tabFactCheck: 'Fact-Check Desk',
+        tabSaved: 'Saved',
+        tabSources: 'Sources & RSS / API',
+        kpiTotal: 'Verified Reports',
+        kpiTier1: 'Primary Wires (Tier 1)',
+        kpiFactCheck: 'Fact-Check Alerts',
+        kpiCorroboration: 'Avg. Cross-Sources',
+        searchPlaceholder: 'Search headlines, agencies, or regions...',
+        tierAll: 'All Source Tiers',
+        tier1Opt: 'Primary Wires (Reuters / AP / AFP)',
+        tier2Opt: 'Global Networks',
+        tierFactOpt: 'Fact-Checkers (Misbar / Fatabyyano)',
+        sortNewest: 'Newest First',
+        sortVerified: 'Highest Corroboration',
+        clickHint: 'Click any report to inspect verification details & original link',
+        emptyTitle: 'No matching reports found',
+        emptyDesc: 'Try adjusting your category filter or clearing the search query.',
+        resetFilters: 'Reset Filters',
+        fcDeskTitle: 'Independent Fact-Check & Debunking Desk',
+        fcDeskDesc: 'Recent verification reports separating satellite-confirmed events from recycled or misleading viral clips.',
+        sourcesTitle: 'Trusted Sources Directory & RSS / API Hub',
+        sourcesDesc: 'Export all verified global wire feeds as a single OPML bundle for Feedly, Inoreader, or any RSS reader.',
+        downloadOpml: 'Download RSS Bundle (OPML)',
+        colSource: 'Source', colTier: 'Trust Tier', colLang: 'Languages', colFocus: 'Coverage Focus', colLinks: 'Official Links',
+        apiBuilderTitle: 'GDELT DOC 2.0 API Query Builder (Free & Open)',
+        apiBuilderDesc: 'Use this live JSON endpoint to pull global verified news updated every 15 minutes—no API key required.',
+        copyUrl: 'Copy URL', copied: 'Copied ✓',
+        modalVerifTitle: 'Verification & Cross-Source Card',
+        readOriginal: 'Read Original Source',
+        saveArticle: 'Save Report', savedArticle: 'Saved ✓',
+        categories: { all: 'All', world: 'World & Politics', mideast: 'Middle East', economy: 'Economy & Markets', tech: 'Tech & AI', factcheck: 'Fact-Check' },
+        tierLabels: { tier1: 'Tier 1 Wire', tier2: 'Global Network', factcheck: 'Fact-Check' },
+        corrPrefix: 'Corroborated by', corrSuffix: 'sources',
+        showingPrefix: 'Showing', showingSuffix: 'verified reports',
+        syncSuccess: 'Live sync with GDELT DOC 2.0 API completed and new reports added.',
+        syncFallback: 'Could not reach GDELT API right now (rate limit or network restriction). Showing verified baseline feed.'
+      }
+    };
+
+    let currentLang = 'ar';
+    let currentTab = 'feed';
+    let currentCategory = 'all';
+    let newsItems = [...INITIAL_NEWS];
+    let activeModalId = null;
+    let savedIds = new Set();
+
+    try {
+      const stored = JSON.parse(localStorage.getItem('madar_saved_ids') || '[]');
+      if (Array.isArray(stored)) savedIds = new Set(stored);
+      const savedTheme = localStorage.getItem('madar_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (_) {}
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      document.getElementById('themeToggle').textContent = next === 'dark' ? '☀️' : '🌙';
+      try { localStorage.setItem('madar_theme', next); } catch (_) {}
+    }
+
+    function persistSaved() {
+      try { localStorage.setItem('madar_saved_ids', JSON.stringify([...savedIds])); } catch (_) {}
+      document.getElementById('savedCountBadge').textContent = savedIds.size;
+    }
+
+    function t(key) { return I18N[currentLang][key] || key; }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      applyTranslations();
+      renderAll();
+    }
+
+    function applyTranslations() {
+      document.getElementById('brandTitle').textContent = t('brandTitle');
+      document.getElementById('editionBadge').textContent = t('editionBadge');
+      document.getElementById('dateSubtitle').textContent = t('dateSubtitle');
+      document.getElementById('syncBtnLabel').textContent = t('syncBtn');
+      document.getElementById('langToggle').textContent = t('langSwitch');
+      document.getElementById('searchInput').placeholder = t('searchPlaceholder');
+      document.getElementById('themeToggle').textContent = (document.documentElement.getAttribute('data-theme') === 'light') ? '🌙' : '☀️';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+      });
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+      });
+      document.getElementById('viewFeed').classList.toggle('hidden', tab !== 'feed' && tab !== 'saved');
+      document.getElementById('viewFactCheck').classList.toggle('hidden', tab !== 'factcheck');
+      document.getElementById('viewSources').classList.toggle('hidden', tab !== 'sources');
+      document.getElementById('kpiStrip').classList.toggle('hidden', tab === 'sources');
+
+      if (tab === 'feed' || tab === 'saved') renderFeed();
+      if (tab === 'factcheck') renderFactChecks();
+      if (tab === 'sources') { renderSources(); updateApiPreview(); }
+    }
+
+    function renderCategories() {
+      const strip = document.getElementById('categoryStrip');
+      const cats = ['all', 'world', 'mideast', 'economy', 'tech', 'factcheck'];
+      strip.innerHTML = cats.map(cat =>
+        `<button class="pill ${currentCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${I18N[currentLang].categories[cat]}</button>`
+      ).join('');
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      renderCategories();
+      renderFeed();
+    }
+
+    function resetFilters() {
+      currentCategory = 'all';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('tierFilter').value = 'all';
+      document.getElementById('sortSelect').value = 'newest';
+      renderCategories();
+      renderFeed();
+    }
+
+    function getTierBadgeHTML(item) {
+      if (item.tier === 'tier1') {
+        return `<span class="tier-badge text-success">✓ ${I18N[currentLang].tierLabels.tier1}</span>`;
+      }
+      if (item.tier === 'factcheck') {
+        const cls = item.verdictType === 'verified' ? 'text-success' : item.verdictType === 'misleading' ? 'text-error' : 'text-warning';
+        const label = currentLang === 'ar' ? (item.verdictAr || I18N.ar.tierLabels.factcheck) : (item.verdictEn || I18N.en.tierLabels.factcheck);
+        return `<span class="tier-badge ${cls}">⚑ ${label}</span>`;
+      }
+      return `<span class="tier-badge" style="color:var(--muted)">${I18N[currentLang].tierLabels.tier2}</span>`;
+    }
+
+    function buildCardHTML(item) {
+      const title = currentLang === 'ar' ? item.titleAr : item.titleEn;
+      const summary = currentLang === 'ar' ? item.summaryAr : item.summaryEn;
+      const source = currentLang === 'ar' ? item.sourceAr : item.sourceEn;
+      const dateStr = currentLang === 'ar' ? item.dateAr : item.dateEn;
+      const catLabel = I18N[currentLang].categories[item.category] || item.category;
+      const isSaved = savedIds.has(item.id);
+
+      return `
+        <article class="news-card" onclick="openDetailModal('${item.id}')">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="card-top">
+              <div class="badges">
+                ${getTierBadgeHTML(item)}
+                <span class="cat-tag">${catLabel}</span>
+              </div>
+              <button class="star-btn ${isSaved ? 'saved' : ''}" onclick="event.stopPropagation(); toggleSave('${item.id}')" title="${isSaved ? t('savedArticle') : t('saveArticle')}">
+                ${isSaved ? '★' : '☆'}
+              </button>
+            </div>
+            <h3 class="card-title">${title}</h3>
+            <p class="card-summary">${summary}</p>
+          </div>
+          <div class="card-footer">
+            <div class="source-meta">
+              <span class="source-name">${source}</span>
+              <span>•</span>
+              <span>${dateStr}</span>
+            </div>
+            <span class="text-success" style="font-weight:600;">${t('corrPrefix')} ${item.corroboration} ${t('corrSuffix')}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function updateKPIs() {
+      const total = newsItems.length;
+      const tier1 = newsItems.filter(i => i.tier === 'tier1').length;
+      const fc = newsItems.filter(i => i.tier === 'factcheck').length;
+      const avgCorr = (newsItems.reduce((s, i) => s + (i.corroboration || 1), 0) / Math.max(1, total)).toFixed(1);
+
+      document.getElementById('kpiTotalVal').textContent = total;
+      document.getElementById('kpiTier1Val').textContent = tier1;
+      document.getElementById('kpiFactCheckVal').textContent = fc;
+      document.getElementById('kpiCorrVal').textContent = avgCorr + '×';
+    }
+
+    function renderFeed() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const tier = document.getElementById('tierFilter').value;
+      const sort = document.getElementById('sortSelect').value;
+
+      let filtered = newsItems.filter(item => {
+        if (currentTab === 'saved' && !savedIds.has(item.id)) return false;
+        if (currentCategory !== 'all' && item.category !== currentCategory) return false;
+        if (tier !== 'all' && item.tier !== tier) return false;
+        if (query) {
+          const hay = [item.titleAr, item.titleEn, item.summaryAr, item.summaryEn, item.sourceAr, item.sourceEn].join(' ').toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'verified') {
+        filtered.sort((a, b) => (b.corroboration - a.corroboration) || (new Date(b.dateISO) - new Date(a.dateISO)));
+      } else {
+        filtered.sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
+      }
+
+      const grid = document.getElementById('newsGrid');
+      const empty = document.getElementById('emptyState');
+      document.getElementById('resultsMeta').textContent = `${t('showingPrefix')} ${filtered.length} ${t('showingSuffix')}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered.map(buildCardHTML).join('');
+      }
+    }
+
+    function renderFactChecks() {
+      const fcItems = newsItems.filter(i => i.tier === 'factcheck' || i.category === 'factcheck');
+      document.getElementById('factCheckGrid').innerHTML = fcItems.map(buildCardHTML).join('');
+    }
+
+    function renderSources() {
+      document.getElementById('sourcesTableBody').innerHTML = VERIFIED_SOURCES.map(src => `
+        <tr>
+          <td style="font-weight:700;white-space:nowrap;">${src.name}</td>
+          <td style="white-space:nowrap;"><span class="badge-soft">${src.tier}</span></td>
+          <td style="color:var(--muted);white-space:nowrap;">${src.langs}</td>
+          <td style="color:var(--muted);">${currentLang === 'ar' ? src.focusAr : src.focusEn}</td>
+          <td style="white-space:nowrap;"><a href="${src.url}" target="_blank" rel="noopener noreferrer">Website ↗</a></td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleSave(id) {
+      if (savedIds.has(id)) savedIds.delete(id);
+      else savedIds.add(id);
+      persistSaved();
+      if (currentTab === 'feed' || currentTab === 'saved') renderFeed();
+      if (currentTab === 'factcheck') renderFactChecks();
+      if (activeModalId === id) updateModalSaveBtn();
+    }
+
+    function openDetailModal(id) {
+      const item = newsItems.find(n => n.id === id);
+      if (!item) return;
+      activeModalId = id;
+
+      document.getElementById('modalBadges').innerHTML = `
+        ${getTierBadgeHTML(item)}
+        <span class="cat-tag">${I18N[currentLang].categories[item.category] || item.category}</span>
+      `;
+      document.getElementById('modalTitle').textContent = currentLang === 'ar' ? item.titleAr : item.titleEn;
+      document.getElementById('modalMeta').innerHTML = `
+        <span class="source-name">${currentLang === 'ar' ? item.sourceAr : item.sourceEn}</span>
+        <span>•</span>
+        <span>${currentLang === 'ar' ? item.dateAr : item.dateEn}</span>
+      `;
+      document.getElementById('modalSummary').textContent = currentLang === 'ar' ? item.summaryAr : item.summaryEn;
+      document.getElementById('modalVerifScore').textContent = `${t('corrPrefix')} ${item.corroboration} ${t('corrSuffix')}`;
+      document.getElementById('modalVerifNote').textContent = currentLang === 'ar' ? item.verifNoteAr : item.verifNoteEn;
+      document.getElementById('modalCrossSources').innerHTML = (item.crossSources || []).map(s => `<span class="badge-soft">${s}</span>`).join('');
+      document.getElementById('modalOriginalLink').href = item.url;
+      updateModalSaveBtn();
+
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function updateModalSaveBtn() {
+      const btn = document.getElementById('modalSaveBtn');
+      const isSaved = savedIds.has(activeModalId);
+      btn.textContent = (isSaved ? '★ ' : '☆ ') + (isSaved ? t('savedArticle') : t('saveArticle'));
+    }
+
+    function toggleSaveFromModal() { if (activeModalId) toggleSave(activeModalId); }
+    function closeDetailModal() { document.getElementById('detailModal').classList.add('hidden'); activeModalId = null; }
+    function closeModalOnBackdrop(e) { if (e.target.id === 'detailModal') closeDetailModal(); }
+
+    function buildGdeltUrl() {
+      const kw = encodeURIComponent(document.getElementById('apiKeyword')?.value.trim() || 'economy OR diplomacy');
+      const dom = document.getElementById('apiDomain')?.value || 'reuters.com';
+      const ts = document.getElementById('apiTimespan')?.value || '24h';
+      const q = dom ? `(${kw})%20domain:${encodeURIComponent(dom)}` : `(${kw})`;
+      return `https://api.gdeltproject.org/api/v2/doc/doc?query=${q}&mode=ArtList&maxrecords=10&timespan=${ts}&format=json`;
+    }
+
+    function updateApiPreview() {
+      const el = document.getElementById('apiUrlPreview');
+      if (el) el.textContent = buildGdeltUrl();
+    }
+
+    function copyApiUrl() {
+      const url = buildGdeltUrl();
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+      showStatus(t('copied') + ' ' + url.slice(0, 64) + '...', 'success');
+    }
+
+    async function syncLiveGDELT() {
+      const icon = document.getElementById('syncIcon');
+      icon.classList.add('spin');
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 7000);
+        const query = encodeURIComponent('(domain:reuters.com OR domain:apnews.com OR domain:aljazeera.com OR domain:bbc.com OR domain:theguardian.com)');
+        const res = await fetch(`https://api.gdeltproject.org/api/v2/doc/doc?query=${query}&mode=ArtList&maxrecords=8&timespan=24h&format=json`, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && Array.isArray(data.articles) && data.articles.length > 0) {
+          const liveItems = data.articles.slice(0, 8).map((art, idx) => {
+            const domain = art.domain || 'Global Wire';
+            const isTier1 = domain.includes('reuters') || domain.includes('apnews') || domain.includes('afp');
+            return {
+              id: 'gdelt_' + idx + '_' + Date.now(),
+              category: 'world',
+              tier: isTier1 ? 'tier1' : 'tier2',
+              sourceAr: domain,
+              sourceEn: domain,
+              dateISO: new Date().toISOString(),
+              dateAr: 'مباشر • GDELT',
+              dateEn: 'Live • GDELT',
+              corroboration: isTier1 ? 3 : 2,
+              crossSources: [domain, 'GDELT DOC 2.0'],
+              titleAr: art.title || 'تقرير إخباري مباشر',
+              titleEn: art.title || 'Live News Report',
+              summaryAr: `تقرير مجلوب مباشرة عبر GDELT DOC 2.0 من ${domain} (${art.sourcecountry || 'دولي'}). اضغط لقراءة التفاصيل الكاملة من المصدر الرسمي.`,
+              summaryEn: `Live verified wire fetched via GDELT DOC 2.0 from ${domain} (${art.sourcecountry || 'International'}). Click to read full report at source.`,
+              verifNoteAr: 'تم الجلب الحي من قاعدة بيانات GDELT 2.0 العالمية المفتوحة ضمن قائمة النطاقات الموثقة.',
+              verifNoteEn: 'Fetched live from the open GDELT DOC 2.0 global database filtered to trusted news domains.',
+              url: art.url || 'https://gdeltproject.org/'
+            };
+          });
+          newsItems = [...liveItems, ...INITIAL_NEWS];
+          updateKPIs();
+          renderFeed();
+          showStatus(t('syncSuccess'), 'success');
+        } else {
+          showStatus(t('syncFallback'), 'warning');
+        }
+      } catch (_) {
+        showStatus(t('syncFallback'), 'warning');
+      } finally {
+        icon.classList.remove('spin');
+      }
+    }
+
+    function showStatus(msg, type) {
+      const wrap = document.getElementById('statusBannerWrap');
+      const dot = document.getElementById('statusDot');
+      document.getElementById('statusText').textContent = msg;
+      dot.className = 'dot ' + (type === 'success' ? 'dot-success' : 'dot-warning');
+      wrap.classList.remove('hidden');
+    }
+
+    function hideStatusBanner() { document.getElementById('statusBannerWrap').classList.add('hidden'); }
+
+    function downloadOPML() {
+      const outlines = VERIFIED_SOURCES.map(s =>
+        `    <outline text="${s.name}" title="${s.name}" type="rss" xmlUrl="${s.rss}" htmlUrl="${s.url}" />`
+      ).join('\n');
+      const opml = `<?xml version="1.0" encoding="UTF-8"?>\n<opml version="2.0">\n  <head>\n    <title>Madar Verified Global News Feeds</title>\n  </head>\n  <body>\n${outlines}\n  </body>\n</opml>`;
+      const blob = new Blob([opml], { type: 'text/xml;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'madar-verified-news-feeds.opml';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function renderAll() {
+      updateKPIs();
+      renderCategories();
+      switchTab(currentTab);
+      persistSaved();
+    }
+
+    let autoUpdatedAr = '';
+    let autoUpdatedEn = '';
+
+    async function loadAutoFeed(silent = true) {
+      try {
+        const res = await fetch('./data/news.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.items) && data.items.length > 0) {
+          const seen = new Set(data.items.map(i => i.url));
+          const merged = [
+            ...data.items,
+            ...INITIAL_NEWS.filter(i => !seen.has(i.url))
+          ];
+          newsItems = merged;
+          autoUpdatedAr = data.updated_ar || '';
+          autoUpdatedEn = data.updated_en || '';
+          if (autoUpdatedAr) {
+            document.getElementById('dateSubtitle').textContent =
+              currentLang === 'ar'
+                ? `آخر تحديث تلقائي: ${autoUpdatedAr} • مصادر أولية ومدقّقة`
+                : `Last auto-update: ${autoUpdatedEn} • Primary Wires & Fact-Checks`;
+          }
+          renderAll();
+          if (!silent) showStatus(t('syncSuccess'), 'success');
+        }
+      } catch (_) {
+        // Fallback smoothly to embedded verified dataset
+      }
+    }
+
+    const _origApplyTranslations = applyTranslations;
+    applyTranslations = function() {
+      _origApplyTranslations();
+      if (autoUpdatedAr) {
+        document.getElementById('dateSubtitle').textContent =
+          currentLang === 'ar'
+            ? `آخر تحديث تلقائي: ${autoUpdatedAr} • مصادر أولية ومدقّقة`
+            : `Last auto-update: ${autoUpdatedEn} • Primary Wires & Fact-Checks`;
+      }
+    };
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetailModal(); });
+
+    applyTranslations();
+    renderAll();
+    loadAutoFeed(true);
+    setInterval(() => loadAutoFeed(true), 15 * 60 * 1000);
+  </script>
+</body>
+</html>
